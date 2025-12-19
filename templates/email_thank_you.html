@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background: #f4f4f4; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; margin: -20px -20px 20px -20px; }
+        .header h1 { margin: 0; font-size: 28px; }
+        .content { padding: 20px 0; }
+        .content p { margin: 15px 0; }
+        .content h3 { color: #667eea; }
+        .message-box { background: #f9f9f9; padding: 15px; border-left: 4px solid #667eea; margin: 15px 0; font-style: italic; }
+        .footer { text-align: center; padding-top: 20px; border-top: 1px solid #eee; color: #666; font-size: 12px; }
+        .button { display: inline-block; padding: 12px 30px; background: #667eea; color: #fff; text-decoration: none; border-radius: 5px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✓ Thank You!</h1>
+        </div>
+        <div class="content">
+            <p>Hi <strong>{{ name }}</strong>,</p>
+            
+            <p>Thank you for reaching out to us! We have received your message and really appreciate you taking the time to contact Barber X.</p>
+            
+            <h3>Your Message Details:</h3>
+            <div class="message-box">
+                <p><strong>Subject:</strong> {{ subject }}</p>
+                <p><strong>Message:</strong><br>{{ message }}</p>
+            </div>
+            
+            <p>Our team will review your inquiry carefully and get back to you as soon as possible, typically within 24-48 business hours.</p>
+            
+            <p>If your matter is urgent, please don't hesitate to call us at <strong>+123 456 7890</strong> during business hours (8:00 AM - 9:00 PM, Mon-Fri).</p>
+            
+            <p>We look forward to assisting you!</p>
+            
+            <p>Best regards,<br>
+            <strong>Barber X Team</strong><br>
+            Professional Barber Shop</p>
+        </div>
+        <div class="footer">
+            <p>© 2025 Barber X - All Rights Reserved</p>
+            <p>This is an automated response. Please do not reply to this email.</p>
+        </div>
+    </div>
+</body>
+</html>

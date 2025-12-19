@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Customers - Barber X{% endblock %}
+
+{% block content %}
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2>Our Customers</h2>
+                </div>
+                <div class="col-12">
+                    <a href="">Home</a>
+                    <a href="">Customers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Customers Section Start -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2>Customer Database</h2>
+                <p>View all registered customers from our API</p>
+            </div>
+
+            <!-- Error Message -->
+            {% if error_message %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle"></i> {{ error_message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endif %}
+
+            <!-- Customers Count -->
+            {% if customers %}
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> Total Customers: <strong>{{ customer_count }}</strong>
+                </div>
+            {% endif %}
+
+            <!-- Customers Table -->
+            {% if customers %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>City</th>
+                                <th>Country</th>
+                                <th>Joined Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for customer in customers %}
+                                <tr>
+                                    <td>{{ customer.id }}</td>
+                                    <td>
+                                        <strong>{{ customer.name }}</strong>
+                                    </td>
+                                    <td>
+                                        <a href="mailto:{{ customer.email }}">{{ customer.email }}</a>
+                                    </td>
+                                    <td>{{ customer.phone }}</td>
+                                    <td>{{ customer.city }}</td>
+                                    <td>{{ customer.country }}</td>
+                                    <td>
+                                        <small class="text-muted">
+                                            {{ customer.created_at|date:"M d, Y H:i" }}
+                                        </small>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Customers Grid View (Optional Alternative) -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <h4>Customer Cards View</h4>
+                    </div>
+                    {% for customer in customers %}
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i class="fas fa-user-circle fa-3x text-primary"></i>
+                                    </div>
+                                    <h5 class="card-title">{{ customer.name }}</h5>
+                                    <div class="mb-2">
+                                        <small class="text-muted">
+                                            <i class="fas fa-envelope"></i> {{ customer.email }}
+                                        </small>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small class="text-muted">
+                                            <i class="fas fa-phone"></i> {{ customer.phone }}
+                                        </small>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small class="text-muted">
+                                            <i class="fas fa-map-marker-alt"></i> {{ customer.city }}, {{ customer.country }}
+                                        </small>
+                                    </div>
+                                    <p class="card-text text-justify">
+                                        <small>{{ customer.address }}</small>
+                                    </p>
+                                    <div class="pt-2 border-top">
+                                        <small class="text-muted">
+                                            <i class="fas fa-calendar"></i> Joined: {{ customer.created_at|date:"M d, Y" }}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                {% if not error_message %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-info-circle"></i> No customers found. Start by adding some customers in the admin panel.
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <!-- Add Customer Link -->
+            <div class="mt-5 text-center">
+                <a href="{% url 'admin:customer_customer_add' %}" class="btn btn-primary" target="_blank">
+                    <i class="fas fa-plus"></i> Add New Customer
+                </a>
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Customers Section End -->
+{% endblock %}

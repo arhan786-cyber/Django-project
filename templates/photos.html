@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Photos Gallery - JSONPlaceholder API{% endblock %}
+
+{% block content %}
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2>Photos Gallery</h2>
+                </div>
+                <div class="col-12">
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="">Photos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Photos Section Start -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2>JSONPlaceholder Photos API</h2>
+                <p>Displaying photos fetched from https://jsonplaceholder.typicode.com/photos</p>
+            </div>
+
+            <!-- Error Message -->
+            {% if error_message %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle"></i> {{ error_message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endif %}
+
+            <!-- Photos Count -->
+            {% if photos %}
+                <div class="alert alert-info">
+                    <i class="fas fa-images"></i> Displaying <strong>{{ photo_count }}</strong> photos from the API
+                </div>
+            {% endif %}
+
+            <!-- Photos Grid -->
+            {% if photos %}
+                <div class="row">
+                    {% for photo in photos %}
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card h-100 shadow-sm">
+                                <div style="height: 200px; background-color: #f8f9fa; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                    <img src="{{ photo.thumbnailUrl }}" 
+                                         alt="{{ photo.title }}" 
+                                         class="card-img-top w-100" 
+                                         style="height: 100%; object-fit: cover; display: block;"
+                                         loading="lazy"
+                                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'text-align:center;color:#999;\'>Image Failed to Load</div>'">
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ photo.title|truncatewords:8 }}</h6>
+                                    <p class="card-text text-muted small">
+                                        <strong>Album:</strong> {{ photo.albumId }}<br>
+                                        <strong>ID:</strong> {{ photo.id }}
+                                    </p>
+                                    <a href="{{ photo.url }}" 
+                                       target="_blank" 
+                                       rel="noopener noreferrer"
+                                       class="btn btn-primary btn-sm w-100 mb-2">
+                                        <i class="fas fa-download"></i> Download
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                {% if not error_message %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-info-circle"></i> No photos available at the moment.
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <!-- Navigation -->
+            <div class="mt-5 text-center">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Photos Section End -->
+{% endblock %}
